@@ -484,7 +484,7 @@ class GlassfishActions(Actions):
       
         eProps = " --restype javax.sql.DataSource --failconnection=true --steadypoolsize 2"
         eProps += " --maxpoolsize 32 --ping"
-        if driver.startswith("oracle"):
+        if driver.startswith(("oracle", "com.mysql.")):
             eProps += " --validateatmostonceperiod=60 --validationtable=dual --creationretryattempts=10 --isconnectvalidatereq=true"
         self._asadmin('create-jdbc-connection-pool --datasourceclassname ' + driver + ' --property ' + dProps + ' ' + eProps + " " + name, printOutput=True)
         self._asadmin("create-jdbc-resource --connectionpoolid " + name + " jdbc/" + name)
